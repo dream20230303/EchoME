@@ -1,0 +1,35 @@
+# Git
+.git
+.gitignore
+
+# Node modules (rebuild inside container)
+frontend/node_modules
+frontend_new/node_modules
+frontend/dist
+frontend_new/dist
+
+# Python venv (rebuild inside container)
+backend/.venv
+backend/__pycache__
+backend/app/__pycache__
+
+# Runtime storage (persisted via Docker volume)
+backend/storage
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+
+# Docker files (not needed inside build context)
+Dockerfile
+docker-compose.yml
+docker-entrypoint.sh
+
+# Env (injected via docker-compose env_file)
+.env
+.env.example
+
+# Documentation
+README.md
+CLAUDE.md
