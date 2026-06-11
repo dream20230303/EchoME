@@ -21,7 +21,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY backend/ .
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --no-dev
+    uv sync --no-dev && \
+    find /app/backend/.venv -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null; \
+    find /app/backend/.venv -name '*.pyc' -delete 2>/dev/null; true
 
 # ── Stage 3: Runtime ──
 FROM python:3.14-slim

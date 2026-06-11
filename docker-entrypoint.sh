@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-# Dev mode: enable uvicorn hot-reload
-UVICORN_ARGS="${UVICORN_ARGS:---reload}"
+# Production defaults (override via UVICORN_ARGS env var)
+UVICORN_ARGS="${UVICORN_ARGS:---workers 2 --access-log --timeout-graceful-shutdown 30}"
 
 # Start uvicorn in the background
 uvicorn app.main:app --host 0.0.0.0 --port 8000 $UVICORN_ARGS &

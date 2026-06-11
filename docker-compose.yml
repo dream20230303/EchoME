@@ -6,9 +6,17 @@ services:
       - "8080:80"
     env_file:
       - .env
+    environment:
+      - UVICORN_ARGS=--workers 2 --access-log --timeout-graceful-shutdown 30
     volumes:
       - echome-storage:/app/backend/storage
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:80/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   # ── Development (hot-reload, no rebuild for code changes) ──
   echome-dev:
@@ -25,30 +33,12 @@ services:
       - ./backend/app:/app/backend/app:ro
       # Mount frontend build — rebuild with `npm run build` in frontend_new/
       - ./frontend_new/dist:/usr/share/nginx/html:ro
-    develop:
-      watch:
-        # Python backend: hot-reload is handled by uvicorn --reload
-        - action: sync
-          path: ./backend/app
-          target: /app/backend/app
-          ignore:
-            - "**/__pycache__"
-        # Frontend: auto-rebuild dist on source change
-        - action: sync+rebuild
-          path: ./frontend_new/src
-          target: /app/frontend_new/src
-        - action: sync+rebuild
-          path: ./frontend_new/index.html
-          target: /app/frontend_new/index.html
-        - action: sync+rebuild
-          path: ./frontend_new/vite.config.ts
-          target: /app/frontend_new/vite.config.ts
-        - action: sync+rebuild
-          path: ./frontend_new/package.json
-          target: /app/frontend_new/package.json
-        - action: sync+rebuild
-          path: ./frontend_new/tsconfig.json
-          target: /app/frontend_new/tsconfig.json
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:80/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   echome-storage:

@@ -21,10 +21,8 @@ backend/storage
 .idea
 .DS_Store
 
-# Docker files (not needed inside build context)
-Dockerfile
+# Docker compose (not needed inside build context)
 docker-compose.yml
-docker-entrypoint.sh
 
 # Env (injected via docker-compose env_file)
 .env
